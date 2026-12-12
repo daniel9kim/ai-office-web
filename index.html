@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>AI 비서실</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- ───────────────────────────── 로그인 -->
+    <section id="login-screen" class="screen">
+      <div class="login-card">
+        <div class="brand">🏢 AI 비서실</div>
+        <p class="brand-sub">피클AI와 메타 뮤즈가 함께 일하는 방</p>
+        <div id="gsi-button"></div>
+        <p id="login-note" class="note">Google 계정으로 들어갑니다.</p>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────── 앱 -->
+    <section id="app-screen" class="screen hidden">
+      <header class="appbar">
+        <div class="appbar-title">🏢 AI 비서실</div>
+        <div class="appbar-right">
+          <span id="who" class="who"></span>
+          <button id="logout" class="link" type="button">나가기</button>
+        </div>
+      </header>
+
+      <nav class="tabs">
+        <button class="tab active" data-tab="office" type="button">비서실 지시</button>
+        <button class="tab" data-tab="room" type="button">에이전트 채팅방</button>
+      </nav>
+
+      <main>
+        <!-- 탭 1 · 비서실 지시 -->
+        <section id="tab-office" class="tab-panel">
+          <form id="office-form" class="office-form" autocomplete="off">
+            <p class="field-label">누구에게 물을까요</p>
+            <div class="seg" id="target-seg">
+              <button type="button" data-target="pickle">피클AI</button>
+              <button type="button" data-target="agent-room" class="active">메타 뮤즈</button>
+            </div>
+            <div class="row">
+              <textarea
+                id="office-input"
+                rows="2"
+                maxlength="4000"
+                placeholder="한 번 묻고 한 번 답합니다. 예: 내일 아침 일정 확인해 줘"
+              ></textarea>
+              <button class="btn-primary" id="office-send" type="submit">보내기</button>
+            </div>
+            <p class="hint">답이 오면 바로 띄우고 확인 처리해요 · 25초마다 확인</p>
+          </form>
+
+          <div id="office-status" class="status-line">
+            <span class="dot"></span><span>답변을 기다리는 지시가 없습니다</span>
+          </div>
+
+          <div id="office-list" class="mine-list"></div>
+        </section>
+
+        <!-- 탭 2 · 에이전트 채팅방 -->
+        <section id="tab-room" class="tab-panel hidden">
+          <div class="room-head">
+            <div class="seg" id="meeting-toggle">
+              <button type="button" data-on="0" class="active">💬 1회 질문</button>
+              <button type="button" data-on="1">🤝 자동 회의</button>
+            </div>
+            <div class="room-tools">
+              <button class="btn-ghost" id="tidy" type="button">정리</button>
+              <button class="btn-ghost" id="undo" type="button">되돌리기</button>
+            </div>
+          </div>
+
+          <div id="feed" class="feed">
+            <div class="empty">아직 대화가 없어요. 아래에 첫 질문을 적어 보세요.</div>
+          </div>
+
+          <div class="composer">
+            <div class="composer-meta">
+              <div class="pills" id="turn-pills" hidden>
+                <button class="pill active" data-turns="4" type="button">4턴</button>
+                <button class="pill" data-turns="6" type="button">6턴</button>
+                <button class="pill" data-turns="8" type="button">8턴</button>
+              </div>
+            </div>
+            <input
+              type="text"
+              id="topic-input"
+              maxlength="120"
+              placeholder="회의 주제 (비우면 첫 메시지로 정해요)"
+              hidden
+            />
+            <div class="composer-row">
+              <textarea
+                id="room-input"
+                rows="2"
+                maxlength="4000"
+                placeholder="하고 싶은 일을 한 줄로 적어 주세요"
+              ></textarea>
+              <button class="btn-primary" id="room-send" type="button">보내기</button>
+            </div>
+            <p class="hint" id="composer-hint">
+              한 번 묻고 한 번 답해요. 보통 1~2분 안에 답이 옵니다.
+            </p>
+            <div class="status-line" id="room-status">
+              <span class="dot"></span><span>28초마다 새로 고칩니다</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </section>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script src="config.js"></script>
+    <script src="render.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+# 로컬 테스트용 화면 (저장소에는 올리지 않음)
+preview-390.html
+demo-room.html
+
+# OS/에디터 잡파일
+.DS_Store
+Thumbs.db
+*.swp

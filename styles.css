@@ -1,0 +1,728 @@
+/* AI 비서실 · 공개 대시보드 (GitHub Pages)
+   390px 모바일부터 데스크톱까지 한 열로 동작한다. */
+
+:root {
+  --ink: #14110c;
+  --ink-soft: #5b554b;
+  --paper: #faf7f0;
+  --card: #fffdf8;
+  --line: #14110c;
+  --line-soft: #e3ddd0;
+  --me: #fee500;
+  --pickle: #d5f2e3;
+  --muse: #e5defa;
+  --accent: #1b1b1b;
+  --danger: #b3261e;
+  --radius: 16px;
+  --shadow: 0 2px 0 rgba(20, 17, 12, 0.9);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui,
+    -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+.screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.screen.hidden,
+.hidden,
+[hidden] {
+  display: none !important;
+}
+
+/* ─────────────────────────────── 로그인 */
+
+#login-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 18px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 28px 22px 24px;
+  text-align: center;
+}
+
+.brand {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand-sub {
+  margin: 6px 0 22px;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+}
+
+#gsi-button {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.note {
+  margin: 16px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
+.note.warn {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* ─────────────────────────────── 앱 셸 */
+
+#app-screen {
+  display: flex;
+  flex-direction: column;
+  max-width: 520px;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--paper);
+}
+
+.appbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px 10px;
+  border-bottom: 2px solid var(--line);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.appbar-title {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.appbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.who {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  max-width: 40vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+button.link {
+  border: none;
+  background: none;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 4px 2px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-bottom: 2px solid var(--line);
+  position: sticky;
+  top: 49px;
+  background: var(--paper);
+  z-index: 15;
+}
+
+.tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink-soft);
+  padding: 11px 6px 10px;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+}
+
+.tab.active {
+  color: var(--ink);
+  border-bottom-color: var(--me);
+  background: #fffbe6;
+}
+
+main {
+  flex: 1;
+  min-height: 0;
+}
+
+.tab-panel {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ─────────────────────────────── 공통 조각 */
+
+.card {
+  background: var(--card);
+  border: 1.5px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: 13px 14px;
+}
+
+.field-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin: 0 0 6px;
+}
+
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  background: #efe9db;
+  border-radius: 999px;
+  gap: 2px;
+}
+
+.seg button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.seg button.active {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(20, 17, 12, 0.18);
+}
+
+.pills {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.pill {
+  appearance: none;
+  border: 1.5px solid var(--line-soft);
+  background: var(--card);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.pill.active {
+  border-color: var(--line);
+  background: var(--me);
+  color: var(--ink);
+}
+
+textarea,
+input[type="text"] {
+  width: 100%;
+  font: inherit;
+  font-size: 14.5px;
+  color: var(--ink);
+  background: var(--card);
+  border: 1.5px solid var(--line-soft);
+  border-radius: 12px;
+  padding: 11px 12px;
+  resize: none;
+  outline: none;
+  line-height: 1.45;
+}
+
+#room-input {
+  min-height: 54px;
+}
+
+textarea:focus,
+input[type="text"]:focus {
+  border-color: var(--line);
+}
+
+.btn-primary {
+  appearance: none;
+  border: 2px solid var(--line);
+  background: var(--me);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  font-size: 14.5px;
+  padding: 11px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  white-space: nowrap;
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+  box-shadow: none;
+}
+
+.btn-ghost {
+  appearance: none;
+  border: 1.5px solid var(--line-soft);
+  background: var(--card);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.hint {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.status-line {
+  font-size: 12px;
+  color: var(--ink-soft);
+  padding: 2px 2px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2fa36b;
+  flex: 0 0 auto;
+}
+
+.dot.wait {
+  background: #d99b00;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* ─────────────────────────────── 비서실 지시 탭 */
+
+.office-form .row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  margin-top: 10px;
+}
+
+.office-form .row textarea {
+  flex: 1;
+}
+
+.mine-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.office-item {
+  background: var(--card);
+  border: 1.5px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: 12px 13px;
+}
+
+.office-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.target-tag {
+  font-weight: 800;
+  color: var(--ink);
+  background: #efe9db;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11px;
+}
+
+.office-q {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 14.5px;
+}
+
+.office-a {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-soft);
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 14px;
+}
+
+.waiting {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-soft);
+  font-size: 13px;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.typing {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.typing i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink-soft);
+  animation: blink 1.2s infinite;
+}
+
+.typing i:nth-child(2) { animation-delay: 0.2s; }
+.typing i:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes blink {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+.empty {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 13px;
+  padding: 26px 12px;
+  border: 1.5px dashed var(--line-soft);
+  border-radius: var(--radius);
+  word-break: keep-all;
+}
+
+/* ─────────────────────────────── 채팅방 */
+
+#tab-room {
+  padding: 0;
+  gap: 0;
+  flex: 1;
+}
+
+.room-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1.5px solid var(--line-soft);
+}
+
+.room-tools {
+  display: flex;
+  gap: 6px;
+}
+
+.feed {
+  flex: 1;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 42vh;
+}
+
+.meeting-head {
+  align-self: center;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: #f1ece0;
+  border-radius: 999px;
+  padding: 5px 12px;
+  max-width: 92%;
+  word-break: keep-all;
+}
+
+.msg {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 86%;
+}
+
+.msg.me {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.msg.pickle,
+.msg.muse {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.msg-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--ink-soft);
+  padding: 0 3px;
+}
+
+.avatar {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  border: 1.2px solid var(--line);
+  background: #fff;
+}
+
+.msg.pickle .avatar { background: var(--pickle); }
+.msg.muse .avatar { background: var(--muse); }
+
+.name {
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.bubble {
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 9px 12px;
+  font-size: 14.5px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.5;
+}
+
+.msg.me .bubble {
+  background: var(--me);
+  border-bottom-right-radius: 5px;
+}
+
+.msg.pickle .bubble {
+  background: var(--pickle);
+  border-bottom-left-radius: 5px;
+}
+
+.msg.muse .bubble {
+  background: var(--muse);
+  border-bottom-left-radius: 5px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line-soft);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.badge.last {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* 2턴 이후 중계문 — 말풍선 대신 가운데 한 줄 배지 */
+.relay {
+  align-self: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: #f6f2e7;
+  border: 1px dashed #cfc7b5;
+  border-radius: 999px;
+  padding: 4px 12px;
+  max-width: 94%;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.relay.done {
+  background: #f0f7f2;
+  border-color: #bcd9c8;
+}
+
+.composer {
+  position: sticky;
+  bottom: 0;
+  background: var(--paper);
+  border-top: 2px solid var(--line);
+  padding: 10px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.composer-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.composer-row textarea {
+  flex: 1;
+  max-height: 120px;
+}
+
+.composer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+#topic-input {
+  font-size: 13.5px;
+  padding: 8px 11px;
+}
+
+/* ─────────────────────────────── 토스트 */
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 999px;
+  z-index: 100;
+  max-width: 90vw;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  pointer-events: none;
+}
+
+#toast.show {
+  opacity: 1;
+}
+
+/* ─────────────────────────────── 좁은 화면 */
+
+@media (max-width: 420px) {
+  body {
+    font-size: 14.5px;
+  }
+  .tab-panel {
+    padding: 12px;
+  }
+  .appbar {
+    padding: 10px 12px 8px;
+  }
+  .tabs {
+    top: 45px;
+  }
+  .feed {
+    padding: 12px;
+    gap: 9px;
+  }
+  .msg {
+    max-width: 90%;
+  }
+  .composer {
+    padding: 9px 12px 12px;
+  }
+  .brand {
+    font-size: 23px;
+  }
+  .office-form .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .office-form .row .btn-primary {
+    width: 100%;
+  }
+}
+
+@media (min-width: 521px) {
+  body {
+    background: #efe9db;
+  }
+  #app-screen {
+    border-left: 2px solid var(--line);
+    border-right: 2px solid var(--line);
+  }
+}
