@@ -3,6 +3,6 @@
  * 공용 키(RELAY_SHARED_KEY)는 이 파일에도, 이 사이트 어디에도 두지 마세요.
  */
 window.AI_OFFICE_CONFIG = {
-  GOOGLE_CLIENT_ID: "",
-  RELAY_BASE_URL: ""
+  GOOGLE_CLIENT_ID: "86195810887-blv8r8fobjaovm0pr3udn1h35qhoqdul.apps.googleusercontent.com",
+  RELAY_BASE_URL: "https://ai-office-relay-ytf7.onrender.com"
 };
